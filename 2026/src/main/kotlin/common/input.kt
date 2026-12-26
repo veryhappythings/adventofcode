@@ -1,6 +1,14 @@
 package uk.co.veryhappythings.common
 
 import java.io.File
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.roundToInt
+import kotlin.math.sin
+
+fun toRadians(angle: Double): Double {
+    return angle * PI / 180.0
+}
 
 data class Point(val x: Int, val y: Int)
 
@@ -19,6 +27,14 @@ data class Vec2(val x: Int, val y: Int) {
 
     operator fun minus(other: Vec2): Vec2 {
         return Vec2(x - other.x, y - other.y)
+    }
+
+    fun rotated(angle: Double): Vec2 {
+        val theta = toRadians(angle)
+        return Vec2(
+            (cos(theta) * x - sin(theta) * y).roundToInt(),
+            (sin(theta) * x + cos(theta) * y).roundToInt(),
+        )
     }
 }
 
